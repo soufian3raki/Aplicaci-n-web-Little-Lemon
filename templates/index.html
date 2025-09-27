@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Lemon - Restaurante</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f39c12" width="1200" height="600"/><text x="600" y="300" text-anchor="middle" fill="white" font-size="48" font-family="Arial">Little Lemon</text></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+        }
+
+        .features {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .api-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .api-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 2.5rem;
+        }
+
+        .api-endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .endpoint {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .endpoint h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .endpoint code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🍋 Little Lemon</h1>
+            <p>Restaurante de Cocina Mediterránea</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Bienvenidos a Little Lemon</h2>
+            <p>Disfruta de la mejor cocina mediterránea en un ambiente acogedor</p>
+            <a href="#api" class="btn">Explorar API</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #2c3e50; font-size: 2.5rem;">Nuestros Servicios</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h3>🍽️ Menú Digital</h3>
+                    <p>Explora nuestro menú completo con precios actualizados y descripciones detalladas de cada plato.</p>
+                </div>
+                <div class="feature">
+                    <h3>📅 Reservas Online</h3>
+                    <p>Reserva tu mesa de forma fácil y rápida. Disponible 24/7 para tu comodidad.</p>
+                </div>
+                <div class="feature">
+                    <h3>🛒 Pedidos Online</h3>
+                    <p>Realiza pedidos desde casa y disfruta de nuestros platos en la comodidad de tu hogar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="api-section" id="api">
+        <div class="container">
+            <h2>API Endpoints</h2>
+            <p style="text-align: center; margin-bottom: 3rem; font-size: 1.2rem; color: #666;">
+                Explora nuestra API REST para integrar Little Lemon en tu aplicación
+            </p>
+            <div class="api-endpoints">
+                <div class="endpoint">
+                    <h4>Menú</h4>
+                    <p><code>GET /api/menu/</code> - Obtener todos los elementos del menú</p>
+                    <p><code>GET /api/menu-items/</code> - Lista completa de platos</p>
+                </div>
+                <div class="endpoint">
+                    <h4>Reservas</h4>
+                    <p><code>GET /api/bookings/</code> - Ver reservas</p>
+                    <p><code>POST /api/bookings/</code> - Crear nueva reserva</p>
+                </div>
+                <div class="endpoint">
+                    <h4>Autenticación</h4>
+                    <p><code>POST /api/auth/users/</code> - Registro de usuario</p>
+                    <p><code>POST /api/auth/jwt/create/</code> - Iniciar sesión</p>
+                </div>
+                <div class="endpoint">
+                    <h4>Carrito</h4>
+                    <p><code>GET /api/cart/</code> - Ver carrito</p>
+                    <p><code>POST /api/cart/</code> - Agregar al carrito</p>
+                </div>
+                <div class="endpoint">
+                    <h4>Órdenes</h4>
+                    <p><code>GET /api/orders/</code> - Ver órdenes</p>
+                    <p><code>POST /api/orders/</code> - Crear orden</p>
+                </div>
+                <div class="endpoint">
+                    <h4>Categorías</h4>
+                    <p><code>GET /api/categories/</code> - Ver categorías</p>
+                    <p><code>POST /api/categories/</code> - Crear categoría</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Little Lemon. Todos los derechos reservados.</p>
+            <p>Desarrollado con Django REST Framework</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animación de entrada para las características
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature').forEach(feature => {
+            feature.style.opacity = '0';
+            feature.style.transform = 'translateY(20px)';
+            feature.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(feature);
+        });
+    </script>
+</body>
+</html>
